@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madani Kurma Saudi - Premium Dates Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'saudi-green': '#006C35',
+                        'saudi-gold': '#C5A028',
+                        'saudi-cream': '#F5F1E8',
+                        'saudi-dark': '#1A1A1A',
+                        'saudi-light': '#E8F5E9',
+                        'bri-blue': '#0056A6',
+                        'bri-orange': '#F37021'
+                    },
+                    fontFamily: {
+                        'arabic': ['Amiri', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'slide': 'slide 30s linear infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        slide: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23006C35' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 L100 50 L50 100 L0 50 Z' fill='none' stroke='%23006C35' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .cart-slide {
+            transition: transform 0.3s ease-in-out;
+        }
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        .product-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .saudi-border {
+            position: relative;
+        }
+        .saudi-border::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #006C35, #C5A028);
+            border-radius: 2px;
+        }
+        .checkout-slide {
+            transition: transform 0.4s ease-in-out;
+        }
+        .bank-card {
+            background: linear-gradient(135deg, #0056A6 0%, #003d7a 100%);
+        }
+        
+        /* Testimonial Carousel Styles */
+        .testimonial-track {
+            display: flex;
+            gap: 2rem;
+            animation: scroll 40s linear infinite;
+            width: max-content;
+        }
+        .testimonial-track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .testimonial-card {
+            flex-shrink: 0;
+            width: 380px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,108,53,0.15);
+        }
+        
+        /* Gradient masks for smooth edges */
+        .testimonial-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial-container::before,
+        .testimonial-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 100px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .testimonial-container::before {
+            left: 0;
+            background: linear-gradient(to right, #F5F1E8, transparent);
+        }
+        .testimonial-container::after {
+            right: 0;
+            background: linear-gradient(to left, #F5F1E8, transparent);
+        }
+    </style>
+</head>
+<body class="font-sans bg-saudi-cream text-saudi-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-saudi-green rounded-full flex items-center justify-center text-white font-arabic text-2xl border-2 border-saudi-gold">م</div>
+                    <div>
+                        <span class="font-arabic text-2xl font-bold text-saudi-green block leading-none">Madani</span>
+                        <span class="text-xs text-saudi-gold font-semibold tracking-widest uppercase">Kurma Saudi</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-saudi-green transition-colors font-medium">Beranda</a>
+                    <a href="#products" class="text-gray-700 hover:text-saudi-green transition-colors font-medium">Produk</a>
+                    <a href="#about" class="text-gray-700 hover:text-saudi-green transition-colors font-medium">Tentang</a>
+                    <a href="#testimonials" class="text-gray-700 hover:text-saudi-green transition-colors font-medium">Testimoni</a>
+                    <a href="#contact" class="text-gray-700 hover:text-saudi-green transition-colors font-medium">Kontak</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 hover:bg-saudi-light rounded-full transition-colors">
+                        <i class="fas fa-shopping-cart text-xl text-saudi-green"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-saudi-gold text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                    </button>
+                    <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl text-saudi-green"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-saudi-light">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-saudi-green">Beranda</a>
+                <a href="#products" class="block py-2 text-gray-700 hover:text-saudi-green">Produk</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-saudi-green">Tentang</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-saudi-green">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center hero-pattern pt-20 overflow-hidden">
+        <div class="absolute inset-0 islamic-pattern opacity-30"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-saudi-green/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-saudi-gold/10 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="inline-flex items-center px-4 py-2 bg-saudi-green/10 text-saudi-green rounded-full text-sm font-semibold mb-6 border border-saudi-green/20">
+                        <i class="fas fa-crown text-saudi-gold mr-2"></i>100% Original Saudi Arabia
+                    </div>
+                    <h1 class="font-arabic text-5xl md:text-7xl font-bold text-saudi-dark leading-tight mb-6">
+                        Madani <br>
+                        <span class="text-saudi-green">Kurma</span> 
+                        <span class="text-saudi-gold">Saudi</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-lg">
+                        Langsung dari Kebun Kerajaan Arab Saudi. Kurma premium berkualitas tinggi 
+                        yang dibawa langsung dari tanah suci untuk keluarga Indonesia.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#products" class="px-8 py-4 bg-saudi-green text-white rounded-full font-semibold hover:bg-saudi-dark transition-all transform hover:scale-105 shadow-lg hover:shadow-xl flex items-center">
+                            <i class="fas fa-shopping-bag mr-2"></i> Belanja Sekarang
+                        </a>
+                        <a href="https://wa.me/6282343585738" class="px-8 py-4 border-2 border-saudi-green text-saudi-green rounded-full font-semibold hover:bg-saudi-green hover:text-white transition-all flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Hubungi Kami
+                        </a>
+                    </div>
+                    <div class="mt-12 flex items-center space-x-8">
+                        <div>
+                            <div class="text-3xl font-bold text-saudi-green">25K+</div>
+                            <div class="text-sm text-gray-600">Pelanggan Setia</div>
+                        </div>
+                        <div class="w-px h-12 bg-gray-300"></div>
+                        <div>
+                            <div class="text-3xl font-bold text-saudi-gold">100%</div>
+                            <div class="text-sm text-gray-600">Import Saudi</div>
+                        </div>
+                        <div class="w-px h-12 bg-gray-300"></div>
+                        <div>
+                            <div class="text-3xl font-bold text-saudi-green">15+</div>
+                            <div class="text-sm text-gray-600">Varian Kurma</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative hidden md:block">
+                    <div class="relative z-10 floating">
+                        <div class="absolute inset-0 bg-saudi-green/20 rounded-3xl transform rotate-3 -z-10"></div>
+                        <img src="https://kimi-web-img.moonshot.cn/img/cdn.hellosehat.com/3a45a6ddb5169f9a900ee21b5eceb70e35fe3d5b.jpg" alt="Kurma Ajwa Madinah Asli" class="rounded-3xl shadow-2xl object-cover w-full h-[600px] border-4 border-white">
+                        
+                        <!-- Badge Saudi -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border-l-4 border-saudi-green">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-14 h-14 bg-saudi-green rounded-full flex items-center justify-center text-white text-2xl">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-saudi-dark text-lg">Sertifikasi Resmi</div>
+                                    <div class="text-sm text-gray-500">Kingdom of Saudi Arabia</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge -->
+                        <div class="absolute top-8 -right-4 bg-saudi-gold text-white px-6 py-3 rounded-full shadow-lg transform rotate-12">
+                            <div class="font-bold text-sm">Premium Quality</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Saudi Pride Banner -->
+    <section class="bg-saudi-green py-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-center space-x-8 text-white/90 text-sm">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-plane text-saudi-gold"></i>
+                <span>Direct Import dari Saudi Arabia</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-2">
+                <i class="fas fa-check-circle text-saudi-gold"></i>
+                <span>SFDA Certified</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-2">
+                <i class="fas fa-mosque text-saudi-gold"></i>
+                <span>Halal Guaranteed</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-2">
+                <i class="fas fa-box-open text-saudi-gold"></i>
+                <span>Original Packaging</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-arabic text-3xl font-bold text-saudi-dark saudi-border inline-block pb-4">Mengapa Memilih Madani?</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center p-6 rounded-2xl hover:bg-saudi-cream transition-colors group border border-transparent hover:border-saudi-green/20">
+                    <div class="w-16 h-16 mx-auto bg-saudi-green/10 rounded-full flex items-center justify-center text-saudi-green text-2xl mb-4 group-hover:bg-saudi-green group-hover:text-white transition-colors">
+                        <i class="fas fa-plane-arrival"></i>
+                    </div>
+                    <h3 class="font-arabic font-bold text-lg mb-2">Import Langsung</h3>
+                    <p class="text-gray-600 text-sm">Pesawat kargo langsung dari Riyadh & Jeddah tanpa perantara</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl hover:bg-saudi-cream transition-colors group border border-transparent hover:border-saudi-green/20">
+                    <div class="w-16 h-16 mx-auto bg-saudi-green/10 rounded-full flex items-center justify-center text-saudi-green text-2xl mb-4 group-hover:bg-saudi-green group-hover:text-white transition-colors">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="font-arabic font-bold text-lg mb-2">Grade Premium</h3>
+                    <p class="text-gray-600 text-sm">Hanya kurma Grade A dengan ukuran jumbo yang kami pilih</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl hover:bg-saudi-cream transition-colors group border border-transparent hover:border-saudi-green/20">
+                    <div class="w-16 h-16 mx-auto bg-saudi-green/10 rounded-full flex items-center justify-center text-saudi-green text-2xl mb-4 group-hover:bg-saudi-green group-hover:text-white transition-colors">
+                        <i class="fas fa-temperature-low"></i>
+                    </div>
+                    <h3 class="font-arabic font-bold text-lg mb-2">Cold Storage</h3>
+                    <p class="text-gray-600 text-sm">Gudang pendingin menjaga kesegaran optimal kurma</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl hover:bg-saudi-cream transition-colors group border border-transparent hover:border-saudi-green/20">
+                    <div class="w-16 h-16 mx-auto bg-saudi-green/10 rounded-full flex items-center justify-center text-saudi-green text-2xl mb-4 group-hover:bg-saudi-green group-hover:text-white transition-colors">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="font-arabic font-bold text-lg mb-2">Amanah</h3>
+                    <p class="text-gray-600 text-sm">Prinsip bisnis Islami dengan kejujuran dan amanah</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-24 bg-saudi-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-saudi-gold font-semibold tracking-wider uppercase text-sm">Koleksi Eksklusif</span>
+                <h2 class="font-arabic text-4xl md:text-5xl font-bold text-saudi-dark mt-2 mb-4">Kurma Pilihan Saudi</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Dari kebun-Kebun terbaik di Madinah, Riyadh, dan Qassim</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex justify-center flex-wrap gap-4 mb-12">
+                <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 rounded-full border-2 border-saudi-green bg-saudi-green text-white font-medium transition-all" data-filter="all">Semua Produk</button>
+                <button onclick="filterProducts('ajwa')" class="filter-btn px-6 py-2 rounded-full border-2 border-saudi-green text-saudi-green hover:bg-saudi-green hover:text-white font-medium transition-all" data-filter="ajwa">Kurma Ajwa</button>
+                <button onclick="filterProducts('sukkari')" class="filter-btn px-6 py-2 rounded-full border-2 border-saudi-green text-saudi-green hover:bg-saudi-green hover:text-white font-medium transition-all" data-filter="sukkari">Sukkari</button>
+                <button onclick="filterProducts('sagai')" class="filter-btn px-6 py-2 rounded-full border-2 border-saudi-green text-saudi-green hover:bg-saudi-green hover:text-white font-medium transition-all" data-filter="sagai">Sagai & Mabroom</button>
+                <button onclick="filterProducts('gift')" class="filter-btn px-6 py-2 rounded-full border-2 border-saudi-gold text-saudi-gold hover:bg-saudi-gold hover:text-white font-medium transition-all" data-filter="gift">Hampers Eksklusif</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Saudi Origin Section -->
+    <section class="py-24 bg-saudi-green text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://kimi-web-img.moonshot.cn/img/jomara.com/8a4480b967edd76a566e2a6f847aacde622ae968.jpg" class="w-full h-full object-cover" alt="Kebun Kurma Arab Saudi">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-saudi-gold font-semibold tracking-wider uppercase text-sm">Asal Usul</span>
+                    <h2 class="font-arabic text-4xl font-bold mt-2 mb-6">Langsung dari Negeri Para Nabi</h2>
+                    <p class="text-white/90 mb-6 leading-relaxed text-lg">
+                        Madani Kurma Saudi bekerja sama langsung dengan petani tradisional di Madinah 
+                        dan perkebunan modern di Riyadh. Setiap butir kurma adalah buah dari tanah 
+                        yang diberkahi.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <div class="text-3xl font-bold text-saudi-gold mb-2">Madinah</div>
+                            <div class="text-sm text-white/80">Kurma Ajwa & Safawi</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <div class="text-3xl font-bold text-saudi-gold mb-2">Riyadh</div>
+                            <div class="text-sm text-white/80">Kurma Sukkari & Khalas</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <div class="text-3xl font-bold text-saudi-gold mb-2">Qassim</div>
+                            <div class="text-sm text-white/80">Kurma Mabroom Premium</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                            <div class="text-3xl font-bold text-saudi-gold mb-2">Al-Ahsa</div>
+                            <div class="text-sm text-white/80">Kurma Khalas & Barhi</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20">
+                        <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/e7d418be39dacc9a9043b1b9e932a281ec16b843.jpg" alt="Kurma Sukkari Asli Saudi" class="rounded-2xl w-full mb-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="font-arabic text-2xl font-bold">Saudi Quality</div>
+                                <div class="text-white/70">Premium Grade Only</div>
+                            </div>
+                            <div class="w-16 h-16 bg-saudi-gold rounded-full flex items-center justify-center text-2xl">
+                                <i class="fas fa-crown text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section - Tanpa Gambar Petani -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <span class="text-saudi-green font-semibold tracking-wider uppercase text-sm">Tentang Madani</span>
+                <h2 class="font-arabic text-4xl font-bold text-saudi-dark mt-2 mb-6">Misi Menyebarkan Berkah Kurma Saudi</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                    Madani Kurma Saudi didirikan dengan visi menghadirkan kurma autentik dari 
+                    Kerajaan Arab Saudi ke seluruh Indonesia. Kami membangun hubungan langsung 
+                    dengan supplier terpercaya di Saudi untuk memastikan keaslian dan kualitas.
+                </p>
+                <p class="text-gray-600 mb-12 leading-relaxed text-lg">
+                    Setiap produk Madani melalui proses quality control ketat dan disimpan dalam 
+                    cold storage untuk menjaga kesegaran. Kami percaya bahwa kurma yang baik 
+                    adalah investasi kesehatan dan ibadah.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-8 text-left">
+                    <div class="flex items-start space-x-4 p-6 bg-saudi-cream rounded-2xl">
+                        <div class="w-12 h-12 rounded-full bg-saudi-green flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-saudi-dark text-lg mb-2">Direct Import Resmi</h4>
+                            <p class="text-sm text-gray-600">Kerjasama dengan eksportir berlisensi Saudi</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 p-6 bg-saudi-cream rounded-2xl">
+                        <div class="w-12 h-12 rounded-full bg-saudi-green flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-snowflake text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-saudi-dark text-lg mb-2">Cold Chain Management</h4>
+                            <p class="text-sm text-gray-600">Suhu terkontrol dari Saudi sampai rumah Anda</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 p-6 bg-saudi-cream rounded-2xl">
+                        <div class="w-12 h-12 rounded-full bg-saudi-green flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-gift text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-saudi-dark text-lg mb-2">Kemasan Eksklusif</h4>
+                            <p class="text-sm text-gray-600">Desain kemasan khas Madani dengan sentuhan Arab</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-8 mt-12 pt-12 border-t border-gray-200">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-saudi-green font-arabic mb-2">12+</div>
+                        <div class="text-gray-600">Tahun Pengalaman</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-saudi-gold font-arabic mb-2">50K+</div>
+                        <div class="text-gray-600">Paket Terkirim</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-saudi-green font-arabic mb-2">98%</div>
+                        <div class="text-gray-600">Kepuasan Pelanggan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials - Dengan Animasi Bergerak -->
+    <section id="testimonials" class="py-24 bg-saudi-cream overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <div class="text-center">
+                <span class="text-saudi-green font-semibold tracking-wider uppercase text-sm">Testimoni</span>
+                <h2 class="font-arabic text-4xl font-bold text-saudi-dark mt-2">Kata Mereka tentang Madani</h2>
+            </div>
+        </div>
+        
+        <!-- Animated Testimonial Carousel -->
+        <div class="testimonial-container">
+            <div class="testimonial-track" id="testimonial-track">
+                <!-- Testimonial Cards - Original Set -->
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-green">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Alhamdulillah, kurma Ajwanya benar-benar original Saudi. Rasanya beda dengan yang di pasaran. Packingnya juga rapi dengan logo Madani yang elegan."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-green rounded-full flex items-center justify-center font-bold text-white">U</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Ustadz Ahmad</div>
+                            <div class="text-sm text-gray-500">Jakarta</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-gold">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Sudah langganan 3 tahun untuk kebutuhan bulan Ramadhan. Kurma Sukkari Super selalu fresh dan manisnya pas. Recommended seller!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-gold rounded-full flex items-center justify-center font-bold text-white">S</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Siti Aminah</div>
+                            <div class="text-sm text-gray-500">Surabaya</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-green">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Hampers Lebaran dari Madani selalu jadi favorit keluarga. Kemasannya mewah dan isinya berkualitas. Pengiriman cepat sampai Bandung."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-green rounded-full flex items-center justify-center font-bold text-white">R</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Rudi Hartono</div>
+                            <div class="text-sm text-gray-500">Bandung</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-gold">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Pelayanan sangat memuaskan! Kurma datang dalam kondisi sempurna, tidak ada yang rusak. Pasti akan order lagi untuk kebutuhan bulan puasa."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-gold rounded-full flex items-center justify-center font-bold text-white">M</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Muhammad Rizky</div>
+                            <div class="text-sm text-gray-500">Medan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-green">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Kualitas kurma premium dengan harga yang sangat reasonable. Adminnya ramah dan responsif. Recommended banget buat yang cari kurma asli Saudi!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-green rounded-full flex items-center justify-center font-bold text-white">A</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Aisyah Putri</div>
+                            <div class="text-sm text-gray-500">Makassar</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-gold">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Dari pertama kali coba beli di Madani, langsung jatuh cinta. Kurma Sagainya enak banget, manis dan legit. Packagingnya juga aman sampai rumah."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-gold rounded-full flex items-center justify-center font-bold text-white">F</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Fajar Sidik</div>
+                            <div class="text-sm text-gray-500">Yogyakarta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicated Set for Infinite Scroll -->
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-green">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Alhamdulillah, kurma Ajwanya benar-benar original Saudi. Rasanya beda dengan yang di pasaran. Packingnya juga rapi dengan logo Madani yang elegan."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-green rounded-full flex items-center justify-center font-bold text-white">U</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Ustadz Ahmad</div>
+                            <div class="text-sm text-gray-500">Jakarta</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-gold">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Sudah langganan 3 tahun untuk kebutuhan bulan Ramadhan. Kurma Sukkari Super selalu fresh dan manisnya pas. Recommended seller!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-gold rounded-full flex items-center justify-center font-bold text-white">S</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Siti Aminah</div>
+                            <div class="text-sm text-gray-500">Surabaya</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-green">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Hampers Lebaran dari Madani selalu jadi favorit keluarga. Kemasannya mewah dan isinya berkualitas. Pengiriman cepat sampai Bandung."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-green rounded-full flex items-center justify-center font-bold text-white">R</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Rudi Hartono</div>
+                            <div class="text-sm text-gray-500">Bandung</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-gold">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Pelayanan sangat memuaskan! Kurma datang dalam kondisi sempurna, tidak ada yang rusak. Pasti akan order lagi untuk kebutuhan bulan puasa."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-gold rounded-full flex items-center justify-center font-bold text-white">M</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Muhammad Rizky</div>
+                            <div class="text-sm text-gray-500">Medan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-green">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Kualitas kurma premium dengan harga yang sangat reasonable. Adminnya ramah dan responsif. Recommended banget buat yang cari kurma asli Saudi!"</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-green rounded-full flex items-center justify-center font-bold text-white">A</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Aisyah Putri</div>
+                            <div class="text-sm text-gray-500">Makassar</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border-t-4 border-saudi-gold">
+                    <div class="flex text-saudi-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Dari pertama kali coba beli di Madani, langsung jatuh cinta. Kurma Sagainya enak banget, manis dan legit. Packagingnya juga aman sampai rumah."</p>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-saudi-gold rounded-full flex items-center justify-center font-bold text-white">F</div>
+                        <div>
+                            <div class="font-semibold text-saudi-dark">Fajar Sidik</div>
+                            <div class="text-sm text-gray-500">Yogyakarta</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - Alamat Diubah -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-saudi-green font-semibold tracking-wider uppercase text-sm">Hubungi Kami</span>
+                    <h2 class="font-arabic text-4xl font-bold text-saudi-dark mt-2 mb-6">Pesan Kurma Saudi Anda</h2>
+                    <p class="text-gray-600 mb-8">Tim Madani siap membantu Anda memilih kurma terbaik. Konsultasi gratis!</p>
+                    
+                    <div class="space-y-6">
+                        <a href="https://wa.me/6282343585738" class="flex items-center space-x-4 p-4 bg-saudi-cream rounded-xl hover:bg-saudi-green/10 transition-colors group">
+                            <div class="w-14 h-14 bg-saudi-green rounded-full flex items-center justify-center text-white text-xl group-hover:scale-110 transition-transform">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">WhatsApp Order</div>
+                                <div class="font-semibold text-lg text-saudi-dark group-hover:text-saudi-green">0823-4358-5738</div>
+                            </div>
+                        </a>
+                        <div class="flex items-center space-x-4 p-4 bg-saudi-cream rounded-xl">
+                            <div class="w-14 h-14 bg-saudi-green rounded-full flex items-center justify-center text-white text-xl">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Email</div>
+                                <div class="font-semibold text-lg text-saudi-dark">order@madanikurmasaudi.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 bg-saudi-cream rounded-xl">
+                            <div class="w-14 h-14 bg-saudi-green rounded-full flex items-center justify-center text-white text-xl">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500">Showroom</div>
+                                <div class="font-semibold text-lg text-saudi-dark">Jl. Engku Putri, Teluk Tering</div>
+                                <div class="text-sm text-gray-500 mt-1">Kec. Batam, Kota Batam, Kepulauan Riau</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <h4 class="font-semibold mb-4 text-saudi-dark">Ikuti Madani</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-saudi-green text-white rounded-full flex items-center justify-center hover:bg-saudi-gold transition-colors transform hover:scale-110">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-saudi-green text-white rounded-full flex items-center justify-center hover:bg-saudi-gold transition-colors transform hover:scale-110">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-saudi-green text-white rounded-full flex items-center justify-center hover:bg-saudi-gold transition-colors transform hover:scale-110">
+                                <i class="fab fa-tiktok text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-saudi-green text-white rounded-full flex items-center justify-center hover:bg-saudi-gold transition-colors transform hover:scale-110">
+                                <i class="fab fa-youtube text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-saudi-cream p-8 rounded-3xl shadow-xl border border-saudi-green/10">
+                    <h3 class="font-arabic text-2xl font-bold text-saudi-dark mb-6">Form Pemesanan Cepat</h3>
+                    <form onsubmit="handleSubmit(event)" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-saudi-green focus:ring-2 focus:ring-saudi-green/20 outline-none transition-all" placeholder="Nama Anda">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">WhatsApp</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-saudi-green focus:ring-2 focus:ring-saudi-green/20 outline-none transition-all" placeholder="08xxxxxxxxxx">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Kota</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-saudi-green focus:ring-2 focus:ring-saudi-green/20 outline-none transition-all" placeholder="Kota Anda">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Pilihan Kurma</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-saudi-green focus:ring-2 focus:ring-saudi-green/20 outline-none transition-all">
+                                <option>Kurma Ajwa Madinah Premium</option>
+                                <option>Kurma Sukkari Super</option>
+                                <option>Kurma Mabroom Premium</option>
+                                <option>Kurma Sagai</option>
+                                <option>Kurma Safawi</option>
+                                <option>Paket Hampers Madani</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Catatan Pesanan</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-saudi-green focus:ring-2 focus:ring-saudi-green/20 outline-none transition-all" placeholder="Jumlah, alamat lengkap, atau permintaan khusus"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-saudi-green text-white rounded-xl font-semibold hover:bg-saudi-dark transition-all transform hover:scale-[1.02] shadow-lg flex items-center justify-center space-x-2">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                            <span>Kirim Pesanan via WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Alamat Diubah -->
+    <footer class="bg-saudi-dark text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-saudi-green rounded-full flex items-center justify-center text-white font-arabic text-2xl border-2 border-saudi-gold">م</div>
+                        <div>
+                            <span class="font-arabic text-2xl font-bold text-white block leading-none">Madani</span>
+                            <span class="text-xs text-saudi-gold font-semibold tracking-widest uppercase">Kurma Saudi</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 max-w-sm mb-6">Importir resmi kurma premium dari Kerajaan Arab Saudi. Menyajikan keaslian dan kualitas terbaik untuk umat Indonesia sejak 2012.</p>
+                    <div class="space-y-2 text-gray-400 text-sm">
+                        <p><i class="fas fa-map-marker-alt text-saudi-gold mr-2"></i>Jl. Engku Putri, Teluk Tering</p>
+                        <p class="pl-6">Kec. Batam, Kota Batam</p>
+                        <p class="pl-6">Kepulauan Riau</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-saudi-gold">Menu</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">Produk Kami</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">Tentang Madani</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-saudi-gold">Layanan</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Cara Order</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pengiriman</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Reseller Program</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">&copy; 2024 Madani Kurma Saudi. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-white">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl cart-slide transform translate-x-full" id="cart-panel">
+            <div class="flex flex-col h-full">
+                <div class="p-6 border-b flex justify-between items-center bg-saudi-cream border-saudi-green/20">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-shopping-cart text-saudi-green text-xl"></i>
+                        <h2 class="font-arabic text-2xl font-bold text-saudi-dark">Keranjang Belanja</h2>
+                    </div>
+                    <button onclick="toggleCart()" class="p-2 hover:bg-saudi-green/10 rounded-full transition-colors text-saudi-dark">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                    <div class="text-center text-gray-500 py-12">
+                        <div class="w-20 h-20 mx-auto bg-saudi-cream rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-shopping-basket text-3xl text-saudi-green/30"></i>
+                        </div>
+                        <p>Keranjang masih kosong</p>
+                        <button onclick="toggleCart(); window.location.href='#products'" class="mt-4 text-saudi-green font-semibold hover:underline">Lihat Produk</button>
+                    </div>
+                </div>
+                
+                <div class="p-6 border-t bg-saudi-cream border-saudi-green/20">
+                    <div class="flex justify-between mb-4 text-lg font-bold text-saudi-dark">
+                        <span>Total Pesanan</span>
+                        <span id="cart-total" class="text-saudi-green">Rp 0</span>
+                    </div>
+                    <button onclick="openCheckout()" class="w-full py-4 bg-saudi-green text-white rounded-xl font-semibold hover:bg-saudi-dark transition-all shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Lanjutkan ke Checkout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Page Sidebar -->
+    <div id="checkout-sidebar" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeCheckout()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-2xl bg-white shadow-2xl checkout-slide transform translate-x-full overflow-y-auto" id="checkout-panel">
+            
+            <!-- Header -->
+            <div class="sticky top-0 bg-white z-10 p-6 border-b flex justify-between items-center bg-saudi-cream border-saudi-green/20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-saudi-green rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-arabic text-2xl font-bold text-saudi-dark">Checkout</h2>
+                        <p class="text-sm text-gray-500">Lengkapi data pembayaran Anda</p>
+                    </div>
+                </div>
+                <button onclick="closeCheckout()" class="p-2 hover:bg-saudi-green/10 rounded-full transition-colors text-saudi-dark">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Checkout Content -->
+            <div class="p-6 space-y-6">
+                
+                <!-- Ringkasan Pesanan -->
+                <div class="bg-saudi-cream p-6 rounded-2xl border border-saudi-green/10">
+                    <h3 class="font-semibold text-lg mb-4 flex items-center">
+                        <i class="fas fa-shopping-bag text-saudi-green mr-2"></i>
+                        Ringkasan Pesanan
+                    </h3>
+                    <div id="checkout-items" class="space-y-3 mb-4">
+                        <!-- Items will be inserted here -->
+                    </div>
+                    <div class="border-t border-saudi-green/20 pt-4 space-y-2">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Ongkir</span>
+                            <span class="text-saudi-green">Gratis</span>
+                        </div>
+                        <div class="flex justify-between text-xl font-bold text-saudi-dark pt-2 border-t border-saudi-green/20">
+                            <span>Total</span>
+                            <span id="checkout-total" class="text-saudi-green">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Pembeli -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-200">
+                    <h3 class="font-semibold text-lg mb-4 flex items-center">
+                        <i class="fas fa-user text-saudi-green mr-2"></i>
+                        Data Pembeli
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                            <input type="text" id="checkout-name" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-saudi-green focus:ring-2 focus:ring-saudi-green/20 outline-none" placeholder="Nama lengkap Anda">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">WhatsApp</label>
+                                <input type="tel" id="checkout-phone" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-saudi-green focus:ring-2 focus:ring-saudi-green/20 outline-none" placeholder="08xxxxxxxxxx">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" id="checkout-email" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-saudi-green focus:ring-2 focus:ring-saudi-green/20 outline-none" placeholder="email@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Alamat Lengkap</label>
+                            <textarea id="checkout-address" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-saudi-green focus:ring-2 focus:ring-saudi-green/20 outline-none" placeholder="Alamat lengkap pengiriman"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metode Pembayaran - BRI -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-200">
+                    <h3 class="font-semibold text-lg mb-4 flex items-center">
+                        <i class="fas fa-university text-saudi-green mr-2"></i>
+                        Metode Pembayaran
+                    </h3>
+                    
+                    <!-- BRI Card -->
+                    <div class="bank-card p-6 rounded-2xl text-white relative overflow-hidden mb-4">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10"></div>
+                        <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full -ml-10 -mb-10"></div>
+                        
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="bg-white p-2 rounded-lg">
+                                        <span class="text-bri-blue font-bold text-lg">BRI</span>
+                                    </div>
+                                    <span class="font-semibold">Bank Transfer</span>
+                                </div>
+                                <i class="fas fa-check-circle text-2xl text-saudi-gold"></i>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="text-white/70 text-sm mb-1">Nomor Rekening</p>
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl font-bold tracking-wider" id="bri-rekening">7324 0100 9391 506</span>
+                                        <button onclick="copyRekening()" class="p-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors" title="Copy nomor rekening">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <p class="text-white/70 text-sm mb-1">Atas Nama</p>
+                                    <p class="text-xl font-semibold">Dio Ahmad Farezi</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-xl">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-info-circle text-yellow-600 mt-1"></i>
+                            <div class="text-sm text-yellow-800">
+                                <p class="font-semibold mb-1">Petunjuk Pembayaran:</p>
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>Transfer ke nomor rekening BRI di atas</li>
+                                    <li>Sesuaikan nominal dengan total pesanan</li>
+                                    <li>Simpan bukti transfer</li>
+                                    <li>Konfirmasi pembayaran via WhatsApp</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Bukti Transfer -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-200">
+                    <h3 class="font-semibold text-lg mb-4 flex items-center">
+                        <i class="fas fa-receipt text-saudi-green mr-2"></i>
+                        Bukti Pembayaran
+                    </h3>
+                    <div class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center hover:border-saudi-green transition-colors cursor-pointer" onclick="document.getElementById('payment-proof').click()">
+                        <input type="file" id="payment-proof" class="hidden" accept="image/*" onchange="handleFileSelect(this)">
+                        <div id="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
+                            <p class="text-gray-600 font-medium">Klik untuk upload bukti transfer</p>
+                            <p class="text-gray-400 text-sm mt-1">Format: JPG, PNG (Max 5MB)</p>
+                        </div>
+                        <div id="upload-preview" class="hidden">
+                            <img id="preview-image" class="max-h-48 mx-auto rounded-lg mb-3">
+                            <p class="text-saudi-green font-medium"><i class="fas fa-check-circle mr-1"></i> Bukti terupload</p>
+                            <button onclick="event.stopPropagation(); clearUpload()" class="text-red-500 text-sm mt-2 hover:underline">Hapus & Upload ulang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Konfirmasi -->
+                <button onclick="confirmPayment()" class="w-full py-4 bg-saudi-green text-white rounded-xl font-semibold hover:bg-saudi-dark transition-all shadow-lg flex items-center justify-center space-x-2 text-lg">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                    <span>Konfirmasi Pembayaran via WhatsApp</span>
+                </button>
+
+                <button onclick="closeCheckout()" class="w-full py-3 border-2 border-gray-300 text-gray-600 rounded-xl font-semibold hover:border-saudi-green hover:text-saudi-green transition-all">
+                    Kembali ke Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-saudi-dark text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-24 transition-transform duration-300 z-[70] flex items-center space-x-3 border-l-4 border-saudi-green">
+        <i class="fas fa-check-circle text-saudi-green text-xl"></i>
+        <span id="toast-message">Produk ditambahkan ke keranjang</span>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Ajwa Madinah Premium",
+                category: "ajwa",
+                price: 450000,
+                weight: "1 kg",
+                image: "https://kimi-web-img.moonshot.cn/img/cdn.hellosehat.com/3a45a6ddb5169f9a900ee21b5eceb70e35fe3d5b.jpg",
+                description: "Kurma Ajwa asli Madinah. Hitam mengkilap, tekstur lembut. Sunnah Rasulullah SAW.",
+                badge: "Best Seller"
+            },
+            {
+                id: 2,
+                name: "Ajwa Madinah Jumbo",
+                category: "ajwa",
+                price: 650000,
+                weight: "1 kg",
+                image: "https://kimi-web-img.moonshot.cn/img/cdn.hellosehat.com/3a45a6ddb5169f9a900ee21b5eceb70e35fe3d5b.jpg",
+                description: "Ukuran jumbo super besar. Kualitas terbaik dari kebun Madinah. Limited stock.",
+                badge: "Premium"
+            },
+            {
+                id: 3,
+                name: "Sukkari Super",
+                category: "sukkari",
+                price: 195000,
+                weight: "1 kg",
+                image: "https://kimi-web-img.moonshot.cn/img/img.freepik.com/e7d418be39dacc9a9043b1b9e932a281ec16b843.jpg",
+                description: "Manis legit alami, tekstur lembut berdaging. Warna keemasan khas Qassim.",
+                badge: "Populer"
+            },
+            {
+                id: 4,
+                name: "Sukkari Organic",
+                category: "sukkari",
+                price: 245000,
+                weight: "1 kg",
+                image: "https://kimi-web-img.moonshot.cn/img/img.freepik.com/e7d418be39dacc9a9043b1b9e932a281ec16b843.jpg",
+                description: "Tanpa pestisida, pure organic. Rasa manis alami yang sehat.",
+                badge: "Organic"
+            },
+            {
+                id: 5,
+                name: "Mabroom Premium",
+                category: "sagai",
+                price: 320000,
+                weight: "1 kg",
+                image: "https://kimi-web-img.moonshot.cn/img/down-my.img.susercontent.com/4937b0ca9684d8fdbd148e8c2def08518bcd9bfe",
+                description: "Kurma longgar dengan kulit coklat kemerahan. Rasa karamel unik.",
+                badge: "Limited"
+            },
+            {
+                id: 6,
+                name: "Sagai Madinah",
+                category: "sagai",
+                price: 275000,
+                weight: "1 kg",
+                image: "https://kimi-web-img.moonshot.cn/img/kurmaarafah.com/2a1b629e6892b339d7965a8b9a168968a4edaffe.jpg",
+                description: "Dua warna unik (kuning & coklat). Manis renyah khas Madinah.",
+                badge: null
+            },
+            {
+                id: 7,
+                name: "Safawi Madinah",
+                category: "ajwa",
+                price: 210000,
+                weight: "1 kg",
+                image: "https://kimi-web-img.moonshot.cn/img/down-my.img.susercontent.com/962e6697df22807d76aef4ca85fc809df2beed93",
+                description: "Hitam mengkilap, manis legit. Alternatif terbaik untuk Ajwa.",
+                badge: "Value"
+            },
+            {
+                id: 8,
+                name: "Hampers Madani Royal",
+                category: "gift",
+                price: 850000,
+                weight: "3 kg Mix",
+                image: "https://kimi-web-img.moonshot.cn/img/packagingoftheworld.com/b2a53166cf9a371fe330810b30f5ae6cb29c1cb7.jpg",
+                description: "Kombinasi 5 jenis kurma Saudi dalam box eksklusif. Sertifikat keaslian included.",
+                badge: "Eksklusif"
+            },
+            {
+                id: 9,
+                name: "Hampers Madani Classic",
+                category: "gift",
+                price: 550000,
+                weight: "2 kg Mix",
+                image: "https://kimi-web-img.moonshot.cn/img/designzhub.com/eea5e20a595fd399494febb9ad236eba5efe00e4.webp",
+                description: "3 varian kurma pilihan dalam kemasan elegan. Cocok untuk hadiah.",
+                badge: "Best Gift"
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+        });
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const filtered = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+            
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group border border-gray-100">
+                    <div class="relative overflow-hidden h-64 bg-saudi-cream">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        ${product.badge ? `<span class="absolute top-4 left-4 bg-saudi-gold text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">${product.badge}</span>` : ''}
+                        <div class="product-overlay absolute inset-0 bg-saudi-green/60 opacity-0 flex items-center justify-center space-x-3 backdrop-blur-sm">
+                            <button onclick="addToCart(${product.id})" class="bg-white text-saudi-green w-12 h-12 rounded-full flex items-center justify-center hover:bg-saudi-gold hover:text-white transition-colors transform hover:scale-110 shadow-lg">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                            <button onclick="quickView(${product.id})" class="bg-white text-saudi-green w-12 h-12 rounded-full flex items-center justify-center hover:bg-saudi-gold hover:text-white transition-colors transform hover:scale-110 shadow-lg">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs text-saudi-green font-semibold uppercase tracking-wider bg-saudi-green/10 px-2 py-1 rounded">${product.weight}</span>
+                            ${product.category === 'ajwa' ? '<i class="fas fa-mosque text-saudi-green" title="From Madinah"></i>' : ''}
+                        </div>
+                        <h3 class="font-arabic text-xl font-bold text-saudi-dark mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">${product.description}</p>
+                        <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                            <span class="text-2xl font-bold text-saudi-green">Rp ${product.price.toLocaleString('id-ID')}</span>
+                        </div>
+                        <div class="flex gap-2 mt-4">
+                            <button onclick="addToCart(${product.id})" class="flex-1 bg-saudi-green text-white px-4 py-3 rounded-full text-sm font-semibold hover:bg-saudi-dark transition-colors flex items-center justify-center space-x-1">
+                                <i class="fas fa-plus text-xs"></i>
+                                <span>Tambah</span>
+                            </button>
+                            <button onclick="buyNow(${product.id})" class="flex-1 bg-saudi-gold text-white px-4 py-3 rounded-full text-sm font-semibold hover:bg-yellow-600 transition-colors flex items-center justify-center space-x-1">
+                                <i class="fas fa-credit-card text-xs"></i>
+                                <span>Checkout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Buy Now - Langsung ke Checkout dengan 1 produk
+        function buyNow(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            // Reset cart dan isi dengan produk yang dipilih
+            cart = [{ ...product, quantity: 1 }];
+            
+            updateCartUI();
+            openCheckout();
+            showToast(`Checkout ${product.name}`);
+        }
+
+        // Filter Products
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-saudi-green', 'text-white');
+                    btn.classList.remove('text-saudi-green', 'text-saudi-gold');
+                } else {
+                    btn.classList.remove('bg-saudi-green', 'text-white', 'bg-saudi-gold');
+                    if (btn.dataset.filter === 'gift') {
+                        btn.classList.add('text-saudi-gold', 'border-saudi-gold');
+                    } else {
+                        btn.classList.add('text-saudi-green');
+                    }
+                }
+            });
+            
+            renderProducts();
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast(`${product.name} ditambahkan ke keranjang`);
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center text-gray-500 py-12">
+                        <div class="w-20 h-20 mx-auto bg-saudi-cream rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-shopping-basket text-3xl text-saudi-green/30"></i>
+                        </div>
+                        <p>Keranjang masih kosong</p>
+                        <button onclick="toggleCart(); window.location.href='#products'" class="mt-4 text-saudi-green font-semibold hover:underline">Lihat Produk</button>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center space-x-4 bg-white p-4 rounded-xl border border-saudi-green/10 shadow-sm">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg bg-saudi-cream">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-semibold text-sm text-saudi-dark truncate">${item.name}</h4>
+                            <div class="text-saudi-green font-bold text-sm">Rp ${item.price.toLocaleString('id-ID')}</div>
+                            <div class="flex items-center mt-2 space-x-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-full bg-saudi-cream border border-saudi-green/20 flex items-center justify-center text-xs hover:bg-saudi-green hover:text-white transition-colors">-</button>
+                                <span class="text-sm font-medium w-6 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-full bg-saudi-cream border border-saudi-green/20 flex items-center justify-center text-xs hover:bg-saudi-green hover:text-white transition-colors">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-400 hover:text-red-600 p-2 hover:bg-red-50 rounded-full transition-colors">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update Quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            showToast('Produk dihapus dari keranjang');
+        }
+
+        // Toggle Cart
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const panel = document.getElementById('cart-panel');
+            
+            if (sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                setTimeout(() => {
+                    panel.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    sidebar.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // OPEN CHECKOUT PAGE
+        function openCheckout() {
+            if (cart.length === 0) {
+                showToast('Keranjang masih kosong!');
+                return;
+            }
+            
+            toggleCart(); // Close cart sidebar
+            
+            const checkoutSidebar = document.getElementById('checkout-sidebar');
+            const checkoutPanel = document.getElementById('checkout-panel');
+            
+            // Update checkout items
+            updateCheckoutSummary();
+            
+            checkoutSidebar.classList.remove('hidden');
+            setTimeout(() => {
+                checkoutPanel.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        // CLOSE CHECKOUT PAGE
+        function closeCheckout() {
+            const checkoutSidebar = document.getElementById('checkout-sidebar');
+            const checkoutPanel = document.getElementById('checkout-panel');
+            
+            checkoutPanel.classList.add('translate-x-full');
+            setTimeout(() => {
+                checkoutSidebar.classList.add('hidden');
+            }, 400);
+        }
+
+        // UPDATE CHECKOUT SUMMARY
+        function updateCheckoutSummary() {
+            const checkoutItems = document.getElementById('checkout-items');
+            const checkoutSubtotal = document.getElementById('checkout-subtotal');
+            const checkoutTotal = document.getElementById('checkout-total');
+            
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            checkoutItems.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-3 pb-3 border-b border-saudi-green/10 last:border-0">
+                    <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded-lg">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-sm text-saudi-dark truncate">${item.name}</p>
+                        <p class="text-xs text-gray-500">${item.quantity}x Rp ${item.price.toLocaleString('id-ID')}</p>
+                    </div>
+                    <p class="font-semibold text-saudi-green">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</p>
+                </div>
+            `).join('');
+            
+            checkoutSubtotal.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            checkoutTotal.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+        }
+
+        // COPY REKENING BRI
+        function copyRekening() {
+            const rekening = '732401009391506';
+            navigator.clipboard.writeText(rekening).then(() => {
+                showToast('Nomor rekening berhasil disalin!');
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = rekening;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('Nomor rekening berhasil disalin!');
+            });
+        }
+
+        // HANDLE FILE SELECT
+        function handleFileSelect(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview-image').src = e.target.result;
+                    document.getElementById('upload-placeholder').classList.add('hidden');
+                    document.getElementById('upload-preview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // CLEAR UPLOAD
+        function clearUpload() {
+            document.getElementById('payment-proof').value = '';
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            document.getElementById('upload-preview').classList.add('hidden');
+        }
+
+        // CONFIRM PAYMENT
+        function confirmPayment() {
+            const name = document.getElementById('checkout-name').value;
+            const phone = document.getElementById('checkout-phone').value;
+            const email = document.getElementById('checkout-email').value;
+            const address = document.getElementById('checkout-address').value;
+            const proof = document.getElementById('payment-proof').files[0];
+            
+            if (!name || !phone || !address) {
+                showToast('Mohon lengkapi data pembeli!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            let message = `Assalamualaikum Madani Kurma Saudi,\n\n`;
+            message += `*KONFIRMASI PEMBAYARAN*\n\n`;
+            message += `*Data Pembeli:*\n`;
+            message += `Nama: ${name}\n`;
+            message += `WhatsApp: ${phone}\n`;
+            message += `Email: ${email || '-'}\n`;
+            message += `Alamat: ${address}\n\n`;
+            message += `*Detail Pesanan:*\n`;
+            cart.forEach(item => {
+                message += `• ${item.name} (${item.quantity}x) = Rp ${(item.price * item.quantity).toLocaleString('id-ID')}\n`;
+            });
+            message += `\n*Total: Rp ${total.toLocaleString('id-ID')}*\n\n`;
+            message += `*Pembayaran:*\n`;
+            message += `Bank: BRI\n`;
+            message += `Atas Nama: Dio Ahmad Farezi\n`;
+            message += `No. Rekening: 732401009391506\n\n`;
+            message += proof ? `*Bukti transfer telah diupload*` : `*Bukti transfer akan dikirim segera*`;
+            message += `\n\nTerima kasih.`;
+            
+            const whatsappUrl = `https://wa.me/6282343585738?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            showToast('Mengarahkan ke WhatsApp...');
+            
+            setTimeout(() => {
+                cart = [];
+                updateCartUI();
+                closeCheckout();
+            }, 2000);
+        }
+
+        // Quick View
+        function quickView(productId) {
+            const product = products.find(p => p.id === productId);
+            showToast(`Detail: ${product.name}`);
+        }
+
+        // Show Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-24');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24');
+            }, 3000);
+        }
+
+        // Handle Form Submit
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const name = e.target.querySelector('input[type="text"]').value;
+            const phone = e.target.querySelector('input[type="tel"]').value;
+            const city = e.target.querySelectorAll('input[type="text"]')[1].value;
+            const product = e.target.querySelector('select').value;
+            const notes = e.target.querySelector('textarea').value;
+            
+            let message = `Assalamualaikum Madani Kurma Saudi,\n\nSaya ingin memesan:\n\n`;
+            message += `*Nama:* ${name}\n`;
+            message += `*WhatsApp:* ${phone}\n`;
+            message += `*Kota:* ${city}\n`;
+            message += `*Produk:* ${product}\n`;
+            if (notes) message += `*Catatan:* ${notes}\n\n`;
+            message += `Mohon info total harga dan cara pembayaran. Terima kasih.`;
+            
+            const whatsappUrl = `https://wa.me/6282343585738?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            showToast('Mengarahkan ke WhatsApp...');
+            e.target.reset();
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
